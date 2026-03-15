@@ -14,7 +14,10 @@ export async function getListingQuestions(listingId: string) {
     .eq('listing_id', listingId)
     .order('created_at', { ascending: false })
   if (error) return []
-  return data ?? []
+  return (data ?? []).map(({ user: u, ...r }) => ({
+    ...r,
+    user: Array.isArray(u) ? u[0] ?? null : u,
+  }))
 }
 
 export async function addListingQuestion(listingId: string, question: string) {

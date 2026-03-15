@@ -2,7 +2,11 @@ import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { createClient } from '@/lib/supabase/server'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
+function getStripe() {
+  const key = process.env.STRIPE_SECRET_KEY
+  if (!key) throw new Error('STRIPE_SECRET_KEY is not configured')
+  return new Stripe(key)
+}
 
 export async function POST(request: Request) {
   try {
@@ -28,6 +32,7 @@ export async function POST(request: Request) {
     }
 
     const amount = Math.round(Number(listing.price) * 100) // cents
+    const stripe = getStripe()
     const paymentIntent = await stripe.paymentIntents.create({
       amount,
       currency: 'usd',

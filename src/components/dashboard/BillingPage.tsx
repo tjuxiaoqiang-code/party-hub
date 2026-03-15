@@ -101,7 +101,8 @@ export function BillingPage() {
 
   const saveEdit = () => {
     if (!editing) return
-    const updated = { ...data, [editing]: editForm[editing] ?? data[editing] }
+    const key = editing as keyof SectionData
+    const updated = { ...data, [key]: editForm[key] ?? data[key] }
     setData(updated)
     saveData(updated)
     setEditing(null)

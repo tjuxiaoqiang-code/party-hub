@@ -16,7 +16,10 @@ export async function getListingReviews(listingId: string) {
     .eq('orders.listing_id', listingId)
     .order('created_at', { ascending: false })
   if (error) return []
-  return (data ?? []).map(({ orders: _o, ...r }) => r)
+  return (data ?? []).map(({ orders: _o, user: u, ...r }) => ({
+    ...r,
+    user: Array.isArray(u) ? u[0] ?? null : u,
+  }))
 }
 
 /** 检查用户是否有该 listing 的未评价订单（paid/completed） */
